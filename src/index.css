@@ -1,0 +1,273 @@
+:root{
+  /* Spring macaron palette */
+  --bg: #fffafc;
+  --bg2: #f7fbff;
+
+  --text: #1f2a37;
+  --muted: rgba(31,42,55,.70);
+
+  --border: rgba(31,42,55,.12);
+  --shadow: 0 12px 28px rgba(31,42,55,.10);
+
+  --mint: #B8F2E6;
+  --sky:  #BDE0FE;
+  --lilac:#D7C7FF;
+  --peach:#FFD6A5;
+  --lemon:#FDFFB6;
+  --rose: #FFC6D9;
+
+  --accent1:#7C5CFF;  /* lilac-ish */
+  --accent2:#00B8D9;  /* cyan-ish */
+  --accent3:#22C55E;  /* spring green */
+
+  --radius: 18px;
+  --max: 1040px;
+}
+
+*{ box-sizing:border-box; }
+
+html, body{
+  margin:0;
+  padding:0;
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(900px 420px at 10% 10%, rgba(215,199,255,.55), transparent 62%),
+    radial-gradient(900px 420px at 90% 18%, rgba(189,224,254,.58), transparent 62%),
+    radial-gradient(900px 420px at 55% 95%, rgba(184,242,230,.55), transparent 62%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+}
+
+a{
+  color: inherit;
+  text-decoration: none;
+}
+
+.page{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 18px 80px;
+}
+
+/* sections */
+.section{
+  padding: 78px 0;
+  border-bottom: 1px dashed rgba(31,42,55,.14);
+}
+
+.section h2{
+  margin: 0 0 18px 0;
+  font-size: 26px;
+  letter-spacing: .2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section h2::after{
+  content:"";
+  height: 10px;
+  width: 72px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(124,92,255,.45), rgba(0,184,217,.38), rgba(34,197,94,.35));
+}
+
+.muted{ color: var(--muted); }
+
+/* grid + cards */
+.grid{
+  display: grid;
+  gap: 14px;
+}
+
+.card{
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.78);
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* pastel corner glow */
+.card::before{
+  content:"";
+  position:absolute;
+  inset: -40px -40px auto auto;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%, rgba(215,199,255,.75), transparent 62%);
+  filter: blur(0px);
+  transform: rotate(15deg);
+  pointer-events:none;
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(31,42,55,.14);
+  border-color: rgba(124,92,255,.28);
+}
+
+.card h3{
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Pills / tags */
+.tagrow{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 10px;
+}
+
+.tag{
+  font-size: 13px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(31,42,55,.12);
+  background: rgba(255,255,255,.7);
+}
+
+/* Read more button */
+.pill-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(31,42,55,.12);
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.75));
+  box-shadow: 0 8px 18px rgba(31,42,55,.10);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.pill-link:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(31,42,55,.14);
+}
+
+/* Nav */
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(31,42,55,.10);
+}
+
+.nav-inner{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 12px 18px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-title{
+  font-weight: 900;
+  letter-spacing: .2px;
+  padding-right: 10px;
+  margin-right: 6px;
+  background: linear-gradient(90deg, #7C5CFF, #00B8D9, #22C55E);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color: transparent;
+}
+
+.nav-btn{
+  cursor:pointer;
+  border: 1px solid transparent;
+  color: var(--text);
+  background: transparent;
+  padding: 7px 11px;
+  border-radius: 999px;
+  transition: background .12s ease, border-color .12s ease, transform .12s ease;
+}
+
+.nav-btn:hover{
+  border-color: rgba(31,42,55,.12);
+  background: rgba(255,255,255,.7);
+  transform: translateY(-1px);
+}
+
+/* active tab = pastel highlight */
+.nav-btn.active{
+  border-color: rgba(124,92,255,.22);
+  background:
+    linear-gradient(90deg, rgba(215,199,255,.55), rgba(189,224,254,.45), rgba(184,242,230,.45));
+}
+
+/* Optional: nicer selection */
+::selection{
+  background: rgba(255,198,217,.65);
+}
+/* ===== Per-section macaron themes ===== */
+
+/* each tone defines 2 colors: soft background wash + accent */
+.tone-mint  { --tone-bg: rgba(184,242,230,.40); --tone-accent: rgba(34,197,94,.45); }
+.tone-lilac { --tone-bg: rgba(215,199,255,.40); --tone-accent: rgba(124,92,255,.45); }
+.tone-sky   { --tone-bg: rgba(189,224,254,.42); --tone-accent: rgba(0,184,217,.40); }
+.tone-peach { --tone-bg: rgba(255,214,165,.40); --tone-accent: rgba(249,115,22,.30); }
+.tone-rose  { --tone-bg: rgba(255,198,217,.40); --tone-accent: rgba(225,29,72,.28); }
+
+/* section gets a soft wash */
+.section.tone-mint,
+.section.tone-lilac,
+.section.tone-sky,
+.section.tone-peach,
+.section.tone-rose{
+  position: relative;
+}
+
+/* subtle colored background panel inside each section */
+.section.tone-mint::before,
+.section.tone-lilac::before,
+.section.tone-sky::before,
+.section.tone-peach::before,
+.section.tone-rose::before{
+  content:"";
+  position:absolute;
+  inset: 18px -14px 18px -14px;
+  border-radius: 22px;
+  background: radial-gradient(900px 280px at 10% 10%, var(--tone-bg), transparent 65%),
+              radial-gradient(900px 280px at 90% 40%, rgba(255,255,255,.55), transparent 70%);
+  border: 1px solid rgba(31,42,55,.08);
+  z-index: -1;
+}
+
+/* make the title decoration follow tone */
+.section.tone-mint h2::after,
+.section.tone-lilac h2::after,
+.section.tone-sky h2::after,
+.section.tone-peach h2::after,
+.section.tone-rose h2::after{
+  background: linear-gradient(90deg, var(--tone-accent), rgba(255,255,255,.35));
+}
+
+/* cards inside a toned section get matching corner glow on hover */
+.section.tone-mint .card::before,
+.section.tone-lilac .card::before,
+.section.tone-sky .card::before,
+.section.tone-peach .card::before,
+.section.tone-rose .card::before{
+  background: radial-gradient(circle at 30% 30%, var(--tone-bg), transparent 62%);
+}
+
+.section.tone-mint .card:hover{ border-color: rgba(34,197,94,.22); }
+.section.tone-lilac .card:hover{ border-color: rgba(124,92,255,.24); }
+.section.tone-sky .card:hover{ border-color: rgba(0,184,217,.22); }
+.section.tone-peach .card:hover{ border-color: rgba(249,115,22,.20); }
+.section.tone-rose .card:hover{ border-color: rgba(225,29,72,.18); }
+
+/* optional: make the pill-link match section tone a bit */
+.section.tone-mint .pill-link:hover { border-color: rgba(34,197,94,.22); }
+.section.tone-lilac .pill-link:hover { border-color: rgba(124,92,255,.24); }
+.section.tone-sky .pill-link:hover { border-color: rgba(0,184,217,.22); }
+.section.tone-peach .pill-link:hover { border-color: rgba(249,115,22,.20); }
+.section.tone-rose .pill-link:hover { border-color: rgba(225,29,72,.18); }
